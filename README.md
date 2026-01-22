@@ -40,7 +40,7 @@ Set any option to `false` to keep that feature enabled.
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) for details.
+This project is licensed under the GNU Lesser General Public License v3.0 - See [LICENSE.md](LICENSE.md) for details.
 
 ## Authors
 

@@ -28,31 +28,50 @@ local disabledScenarios = {
 }
 
 local function applyAudioSettings()
-    for _, scene in ipairs(audioScenes) do
-        StartAudioScene(scene)
+    if Config.DisableAudioScenes then
+        for _, scene in ipairs(audioScenes) do
+            StartAudioScene(scene)
+        end
     end
 
-    for _, emitter in ipairs(staticEmitters) do
-        SetStaticEmitterEnabled(emitter, false)
+    if Config.DisableStaticEmitters then
+        for _, emitter in ipairs(staticEmitters) do
+            SetStaticEmitterEnabled(emitter, false)
+        end
     end
 
     SetAmbientZoneListStatePersistent("AZL_DLC_Hei4_Island_Disabled_Zones", false, true)
     SetAmbientZoneListStatePersistent("AZL_DLC_Hei4_Island_Zones", true, true)
 
-    SetAudioFlag("PoliceScannerDisabled", true)
-    SetAudioFlag("DisableFlightMusic", true)
+    if Config.DisablePoliceScannerAudio then
+        SetAudioFlag("PoliceScannerDisabled", true)
+    end
+
+    if Config.DisableFlightMusic then
+        SetAudioFlag("DisableFlightMusic", true)
+    end
 end
 
 local function applyScenarioSettings()
-    for _, scenario in ipairs(disabledScenarios) do
-        SetScenarioTypeEnabled(scenario, false)
+    if Config.DisableWorldScenarios then
+        for _, scenario in ipairs(disabledScenarios) do
+            SetScenarioTypeEnabled(scenario, false)
+        end
     end
 end
 
 local function applyPlayerSettings()
-    SetPlayerCanUseCover(PlayerId(), false)
-    SetRandomEventFlag(false)
-    SetDeepOceanScaler(0.0)
+    if Config.DisablePlayerCover then
+        SetPlayerCanUseCover(PlayerId(), false)
+    end
+
+    if Config.DisableRandomEvents then
+        SetRandomEventFlag(false)
+    end
+
+    if Config.DisableDeepOceanWaves then
+        SetDeepOceanScaler(0.0)
+    end
 end
 
 local function initialize()
